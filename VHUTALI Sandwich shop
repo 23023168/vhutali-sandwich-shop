@@ -1,0 +1,88 @@
+// JSandwich.java
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class JSandwich extends JFrame implements ActionListener
+{
+    // Sandwich options
+    String[] sandwiches = {"Chicken - R45", "Beef - R55", "Veggie - R35"};
+    double[] sandwichPrices = {45.0, 55.0, 35.0};
+
+    // Bread options
+    String[] breads = {"White Bread", "Brown Bread", "Rye Bread"};
+
+    // List boxes
+    JList<String> sandwichList;
+    JList<String> breadList;
+
+    // Labels
+    JLabel titleLabel;
+    JLabel sandwichLabel;
+    JLabel breadLabel;
+    JLabel priceLabel;
+
+    public JSandwich()
+    {
+        super("VHUTALI Sandwich Shop");
+
+        setLayout(new FlowLayout());
+
+        // Create labels
+        titleLabel = new JLabel("Welcome to VHUTALI Sandwich Shop");
+        sandwichLabel = new JLabel("Choose a Sandwich:");
+        breadLabel = new JLabel("Choose Bread Type:");
+        priceLabel = new JLabel("Total Price: R0.00");
+
+        // Create list boxes
+        sandwichList = new JList<>(sandwiches);
+        breadList = new JList<>(breads);
+
+        // Set visible rows
+        sandwichList.setVisibleRowCount(3);
+        breadList.setVisibleRowCount(3);
+
+        // Selection mode
+        sandwichList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        breadList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+
+        // Add listeners
+        sandwichList.addListSelectionListener(e -> calculatePrice());
+        breadList.addListSelectionListener(e -> calculatePrice());
+
+        // Add components
+        add(titleLabel);
+        add(sandwichLabel);
+        add(new JScrollPane(sandwichList));
+        add(breadLabel);
+        add(new JScrollPane(breadList));
+        add(priceLabel);
+
+        // Window settings
+        setSize(300, 300);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setVisible(true);
+    }
+
+    public void calculatePrice()
+    {
+        int sandwichIndex = sandwichList.getSelectedIndex();
+
+        if(sandwichIndex != -1)
+        {
+            double total = sandwichPrices[sandwichIndex];
+            priceLabel.setText("Total Price: R" + total);
+        }
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e)
+    {
+
+    }
+
+    public static void main(String[] args)
+    {
+        new JSandwich();
+    }
+}
